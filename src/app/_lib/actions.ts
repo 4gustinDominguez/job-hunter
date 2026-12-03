@@ -570,6 +570,7 @@ export async function saveCvTemplateAction(
   }
   revalidatePath("/cv");
   revalidatePath("/cv/builder");
+  revalidatePath("/profile");
   return { message: "Template saved." };
 }
 

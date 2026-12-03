@@ -7,9 +7,11 @@ import {
 } from "../_lib/container";
 import { formatDate } from "../_lib/format";
 import { normalizeCvLayout } from "@/domain/candidate/cv-layout";
+import { normalizeCvTemplate } from "@/domain/candidate/cv-template";
 import type { ProfileSuggestion } from "@/domain/candidate/profile-suggestion";
 import { CvLayoutEditor } from "./cv-layout-editor";
 import { CvVersionsPanel, type CvVersionRow } from "./cv-versions-panel";
+import { SkillOrderEditor } from "./skill-order-editor";
 import { ProfileWorkspace } from "./profile-workspace";
 import { SuggestionsPanel } from "./suggestions-panel";
 import { AtsPanel } from "./ats-panel";
@@ -116,6 +118,21 @@ export default async function ProfilePage() {
             name; hidden sections are left out of both.
           </p>
           <CvLayoutEditor layout={normalizeCvLayout(profile.cvLayout)} />
+        </section>
+      ) : null}
+
+      {profile ? (
+        <section
+          aria-label="Skill order"
+          className="rounded-lg border border-line bg-surface p-4 print:hidden"
+        >
+          <h2 className="text-sm font-medium">Skill categories order</h2>
+          <p className="mt-1 text-xs text-muted">
+            Order of the skill groups in the CV, the PDF and resume.json. The order inside each
+            group is the order of your Skills JSON. Move a category up to put it first for a
+            specific job.
+          </p>
+          <SkillOrderEditor config={normalizeCvTemplate(profile.cvTemplate)} />
         </section>
       ) : null}
 

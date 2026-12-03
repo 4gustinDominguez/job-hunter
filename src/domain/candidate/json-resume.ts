@@ -3,7 +3,7 @@ import type { Location } from "@/domain/shared/location";
 import { defaultCvTemplate } from "@/domain/candidate/cv-template";
 import type { CvTemplateConfig } from "@/domain/candidate/cv-template";
 import { normalizeLinks } from "@/domain/candidate/profile-links";
-import { SKILL_CATEGORY_LABELS, SKILL_CATEGORY_ORDER } from "@/domain/candidate/skill";
+import { SKILL_CATEGORY_LABELS } from "@/domain/candidate/skill";
 
 export const JSON_RESUME_SCHEMA =
   "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json";
@@ -101,7 +101,7 @@ export function toJsonResume(
     courses: filled(item.achievements ?? []),
   }));
 
-  const skills = SKILL_CATEGORY_ORDER.flatMap((category) => {
+  const skills = config.skillOrder.flatMap((category) => {
     const keywords = filled(
       profile.skills.filter((skill) => skill.category === category).map((skill) => skill.name),
     );

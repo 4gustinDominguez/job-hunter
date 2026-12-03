@@ -1,3 +1,9 @@
+import {
+  SKILL_CATEGORIES,
+  SKILL_CATEGORY_ORDER,
+  type SkillCategory,
+} from "@/domain/candidate/skill";
+
 export const CV_TEMPLATES = ["classic"] as const;
 
 export type CvTemplateName = (typeof CV_TEMPLATES)[number];
@@ -36,6 +42,8 @@ export interface CvTemplateConfig {
   photoShape: CvTemplatePhotoShape;
   photoPosition: CvTemplatePhotoPosition;
   fields: CvTemplateFields;
+  /** Order of the skill categories; the default order is the taxonomy order. */
+  skillOrder: SkillCategory[];
 }
 
 export function defaultCvTemplate(): CvTemplateConfig {
@@ -45,6 +53,7 @@ export function defaultCvTemplate(): CvTemplateConfig {
     headline: "",
     photoShape: "square",
     photoPosition: "right",
+    skillOrder: [...SKILL_CATEGORY_ORDER],
     fields: {
       photo: true,
       email: true,
@@ -81,6 +90,7 @@ export function normalizeCvTemplate(input: unknown): CvTemplateConfig {
     photoShape?: unknown;
     photoPosition?: unknown;
     fields?: unknown;
+    skillOrder?: unknown;
   };
 
   const template =
@@ -101,6 +111,23 @@ export function normalizeCvTemplate(input: unknown): CvTemplateConfig {
       ? (raw.photoPosition as CvTemplatePhotoPosition)
       : base.photoPosition;
 
+  // Keep the saved order for the categories it names, then append the rest.
+  const skillOrder: SkillCategory[] = [];
+  if (Array.isArray(raw.skillOrder)) {
+    for (const value of raw.skillOrder) {
+      if (
+        typeof value === "string" &&
+        (SKILL_CATEGORIES as readonly string[]).includes(value) &&
+        !skillOrder.includes(value as SkillCategory)
+      ) {
+        skillOrder.push(value as SkillCategory);
+      }
+    }
+  }
+  for (const category of SKILL_CATEGORY_ORDER) {
+    if (!skillOrder.includes(category)) skillOrder.push(category);
+  }
+
   const fields = { ...base.fields };
   if (typeof raw.fields === "object" && raw.fields !== null && !Array.isArray(raw.fields)) {
     for (const key of CV_TEMPLATE_FIELD_KEYS) {
@@ -109,5 +136,5 @@ export function normalizeCvTemplate(input: unknown): CvTemplateConfig {
     }
   }
 
-  return { template, imageUrl, headline, photoShape, photoPosition, fields };
+  return { template, imageUrl, headline, photoShape, photoPosition, fields, skillOrder };
 }

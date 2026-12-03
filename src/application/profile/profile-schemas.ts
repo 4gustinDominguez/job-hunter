@@ -155,6 +155,7 @@ export const cvSnapshotSchema = z.object({
       headline: z.string().default(""),
       photoShape: z.enum(CV_TEMPLATE_PHOTO_SHAPES).default("square"),
       photoPosition: z.enum(CV_TEMPLATE_PHOTO_POSITIONS).default("right"),
+      skillOrder: z.array(z.enum(SKILL_CATEGORIES)).optional(),
       fields: z.object({
         photo: z.boolean().default(true),
         email: z.boolean().default(true),
