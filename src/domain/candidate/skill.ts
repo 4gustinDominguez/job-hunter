@@ -8,6 +8,7 @@ export const SKILL_CATEGORIES = [
   "TESTING",
   "PERFORMANCE",
   "AI",
+  "METHODOLOGIES",
   "LANGUAGE",
 ] as const;
 
@@ -27,6 +28,7 @@ export const SKILL_CATEGORY_LABELS: Record<SkillCategory, string> = {
   TESTING: "Testing & Quality",
   PERFORMANCE: "Performance & Observability",
   AI: "AI & LLM Development",
+  METHODOLOGIES: "Methodologies",
   LANGUAGE: "Languages",
 };
 
@@ -41,6 +43,7 @@ export const SKILL_CATEGORY_ORDER: SkillCategory[] = [
   "TESTING",
   "PERFORMANCE",
   "AI",
+  "METHODOLOGIES",
   "LANGUAGE",
 ];
 
