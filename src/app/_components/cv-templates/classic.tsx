@@ -191,26 +191,39 @@ export function ClassicTemplate({ resume, config, layout }: ClassicTemplateProps
     education:
       resume.education.length > 0 ? (
         <ol className="flex flex-col gap-3">
-          {resume.education.map((entry) => (
-            <li
-              key={`${entry.institution}-${entry.startDate}`}
-              className="flex flex-col gap-0.5 print:break-inside-avoid"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <h3 className="font-medium">{entry.studyType}</h3>
-                {config.fields.dates ? (
-                  <time className="font-mono text-xs text-muted whitespace-nowrap">
-                    {dateRange(entry.startDate, entry.endDate)}
-                  </time>
+          {resume.education.map((entry) => {
+            // Without a degree the heading falls back to the field, then to the
+            // institution; each line is shown only once.
+            const heading = entry.studyType || entry.area || entry.institution;
+            return (
+              <li
+                key={`${entry.institution}-${entry.startDate}`}
+                className="flex flex-col gap-0.5 print:break-inside-avoid"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h3 className="font-medium">{heading}</h3>
+                  {config.fields.dates ? (
+                    <time className="font-mono text-xs text-muted whitespace-nowrap">
+                      {dateRange(entry.startDate, entry.endDate)}
+                    </time>
+                  ) : null}
+                </div>
+                {heading !== entry.institution ? (
+                  <p className="text-sm text-accent-strong">{entry.institution}</p>
                 ) : null}
-              </div>
-              <p className="text-sm text-accent-strong">{entry.institution}</p>
-              {entry.area ? <p className="text-sm text-muted">{entry.area}</p> : null}
-              {entry.courses && entry.courses.length > 0 ? (
-                <p className="text-xs text-muted">{entry.courses.join(" · ")}</p>
-              ) : null}
-            </li>
-          ))}
+                {entry.area && heading !== entry.area ? (
+                  <p className="text-sm text-muted">{entry.area}</p>
+                ) : null}
+                {entry.courses && entry.courses.length > 0 ? (
+                  <div className="flex flex-col text-xs text-muted">
+                    {entry.courses.map((course) => (
+                      <p key={course}>{course}</p>
+                    ))}
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
         </ol>
       ) : undefined,
   };

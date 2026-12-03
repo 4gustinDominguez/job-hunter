@@ -31,7 +31,7 @@ export interface JsonResume {
   }>;
   education: Array<{
     institution: string;
-    studyType: string;
+    studyType?: string;
     area: string;
     startDate: string;
     endDate?: string;
@@ -94,7 +94,7 @@ export function toJsonResume(
 
   const education = profile.education.map((item) => ({
     institution: item.institution,
-    studyType: item.degree,
+    studyType: item.degree?.trim() || undefined,
     area: item.field,
     startDate: isoDate(item.startDate),
     endDate: item.endDate ? isoDate(item.endDate) : undefined,

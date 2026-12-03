@@ -55,7 +55,7 @@ export const projectItemSchema = z.object({
 export const educationItemSchema = z.object({
   id: z.string().optional(),
   institution: z.string().min(1, "Institution is required"),
-  degree: z.string().min(1, "Degree is required"),
+  degree: z.string().trim().optional(),
   field: z.string().min(1, "Field of study is required"),
   startDate: isoDateString,
   endDate: isoDateString.optional(),
@@ -139,7 +139,7 @@ export const cvSnapshotSchema = z.object({
     z.object({
       id: z.string(),
       institution: z.string(),
-      degree: z.string(),
+      degree: z.string().optional(),
       field: z.string(),
       startDate: snapshotDate,
       endDate: snapshotDate.optional(),

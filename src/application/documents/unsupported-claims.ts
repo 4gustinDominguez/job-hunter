@@ -41,7 +41,7 @@ export function findUnsupportedClaims(
       (project) =>
         `${project.name} ${project.description ?? ""} ${project.technologies?.join(" ") ?? ""} ${project.highlights?.join(" ") ?? ""}`,
     ),
-    ...profile.education.map((item) => `${item.degree} ${item.field} ${item.institution}`),
+    ...profile.education.map((item) => `${item.degree ?? ""} ${item.field} ${item.institution}`),
     profile.preferences.desiredLocations.join(" "),
   ].join(" ");
   const jobText = [

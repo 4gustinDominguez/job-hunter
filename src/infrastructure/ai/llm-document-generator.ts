@@ -69,7 +69,7 @@ function describeProfile(profile: CandidateProfile): string {
   const education = profile.education
     .map(
       (item) =>
-        `- ${item.degree}, ${item.field} @ ${item.institution} (${item.startDate.toISOString().slice(0, 4)} → ${item.endDate ? item.endDate.toISOString().slice(0, 4) : "present"})`,
+        `- ${[item.degree, item.field].filter(Boolean).join(", ")} @ ${item.institution} (${item.startDate.toISOString().slice(0, 4)} → ${item.endDate ? item.endDate.toISOString().slice(0, 4) : "present"})`,
     )
     .join("\n");
 

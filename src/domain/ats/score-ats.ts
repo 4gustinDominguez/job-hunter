@@ -145,7 +145,7 @@ function checkEducation(resume: JsonResume): AtsCheck {
         message: `Education ${index + 1}: institution is missing.`,
         field: `education[${index}].institution`,
       });
-    if (entry.studyType.trim() || entry.area.trim()) score += 5;
+    if ((entry.studyType ?? "").trim() || entry.area.trim()) score += 5;
     else
       issues.push({
         severity: "warning",

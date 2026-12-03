@@ -22,7 +22,7 @@ function itemLabel(profile: CandidateProfile, path: ItemSuggestionPath): string 
     return item ? item.name : "removed item";
   }
   const item = profile.education.find((entry) => entry.id === path.itemId);
-  return item ? item.degree : "removed item";
+  return item ? (item.degree ?? item.institution) : "removed item";
 }
 
 function pathLabel(path: string, profile: CandidateProfile): string {
