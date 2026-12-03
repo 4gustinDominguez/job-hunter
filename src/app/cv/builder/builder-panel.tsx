@@ -32,6 +32,7 @@ const FIELD_LABELS: Record<CvTemplateField, string> = {
   used: "“Used” line under each job",
   builtWith: "“Built with” line (projects)",
   highlights: "Achievement bullets",
+  checkmarks: "✓ checkmarks (off = • bullets)",
 };
 
 const PHOTO_SHAPE_LABELS: Record<CvTemplatePhotoShape, string> = {

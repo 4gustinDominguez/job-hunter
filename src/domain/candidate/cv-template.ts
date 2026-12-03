@@ -19,6 +19,7 @@ export const CV_TEMPLATE_FIELD_KEYS = [
   "used",
   "builtWith",
   "highlights",
+  "checkmarks",
 ] as const;
 
 export type CvTemplateField = (typeof CV_TEMPLATE_FIELD_KEYS)[number];
@@ -55,6 +56,7 @@ export function defaultCvTemplate(): CvTemplateConfig {
       used: true,
       builtWith: true,
       highlights: true,
+      checkmarks: true,
     },
   };
 }

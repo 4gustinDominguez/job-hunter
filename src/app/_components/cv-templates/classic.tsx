@@ -32,14 +32,14 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-function Highlights({ items }: { items: string[] }) {
+function Highlights({ items, checkmarks }: { items: string[]; checkmarks: boolean }) {
   if (items.length === 0) return null;
   return (
     <ul className="flex max-w-[72ch] flex-col gap-0.5 text-sm text-ink/90">
       {items.map((item) => (
         <li key={item} className="flex gap-2">
-          <span aria-hidden="true" className="text-accent">
-            ✓
+          <span aria-hidden="true" className={checkmarks ? "text-accent" : "text-muted"}>
+            {checkmarks ? "✓" : "•"}
           </span>
           <span>{item}</span>
         </li>
@@ -140,7 +140,10 @@ export function ClassicTemplate({ resume, config, layout }: ClassicTemplateProps
                 <p className="max-w-[72ch] text-sm leading-relaxed text-ink/90">{job.summary}</p>
               ) : null}
               {config.fields.highlights ? (
-                <Highlights items={job.highlights ?? NO_HIGHLIGHTS} />
+                <Highlights
+                  items={job.highlights ?? NO_HIGHLIGHTS}
+                  checkmarks={config.fields.checkmarks}
+                />
               ) : null}
               {config.fields.used && job.keywords && job.keywords.length > 0 ? (
                 <p className="text-xs text-muted">Used: {job.keywords.join(" · ")}</p>
@@ -176,7 +179,10 @@ export function ClassicTemplate({ resume, config, layout }: ClassicTemplateProps
                 <p className="text-xs text-muted">Built with: {project.keywords.join(" · ")}</p>
               ) : null}
               {config.fields.highlights ? (
-                <Highlights items={project.highlights ?? NO_HIGHLIGHTS} />
+                <Highlights
+                  items={project.highlights ?? NO_HIGHLIGHTS}
+                  checkmarks={config.fields.checkmarks}
+                />
               ) : null}
             </li>
           ))}

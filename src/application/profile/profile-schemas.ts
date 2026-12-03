@@ -166,6 +166,7 @@ export const cvSnapshotSchema = z.object({
         used: z.boolean().default(true),
         builtWith: z.boolean().default(true),
         highlights: z.boolean().default(true),
+        checkmarks: z.boolean().default(true),
       }),
     })
     .optional(),
